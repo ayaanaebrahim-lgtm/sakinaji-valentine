@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="theme-color" content="#0b0b16"/>
+
+  <!-- iOS nice-to-have -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <title>For You — Rose + Promise</title>
+
+  <!-- Premium font (works when hosted online). Remove if you want fully offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bgA:#07081a;
+      --bgB:#1a1030;
+
+      --rose:#ff4d88;
+      --rose2:#ff8fb3;
+      --lily:#d9c7ff;
+      --violet:#7c4dff;
+      --mint:#35f2b3;
+      --gold:#ffcc66;
+
+      --text:#fff7ff;
+      --muted:rgba(240,227,255,.72);
+
+      --glass: rgba(255,255,255,.08);
+      --glass2: rgba(255,255,255,.12);
+
+      --shadow: 0 24px 80px rgba(0,0,0,.52);
+      --r: 26px;
+      --max: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html, body { touch-action: manipulation; }
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: "Outfit", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(1200px 800px at 12% 10%, rgba(124,77,255,.26), transparent 60%),
+        radial-gradient(1000px 700px at 88% 14%, rgba(255,77,136,.22), transparent 60%),
+        radial-gradient(900px 700px at 55% 110%, rgba(217,199,255,.18), transparent 60%),
+        linear-gradient(160deg, var(--bgA), var(--bgB));
+      overflow-x:hidden;
+    }
+
+    .aurora{
+      position:fixed; inset:-30%;
+      background:
+        radial-gradient(closest-side, rgba(255,77,136,.12), transparent 60%),
+        radial-gradient(closest-side, rgba(124,77,255,.16), transparent 60%),
+        radial-gradient(closest-side, rgba(217,199,255,.12), transparent 60%);
+      filter: blur(40px);
+      opacity:.75;
+      animation: float 12s ease-in-out infinite;
+      pointer-events:none;
+      z-index:0;
+    }
+    @keyframes float{
+      0%,100%{ transform: translate3d(0,0,0) scale(1); }
+      50%{ transform: translate3d(4%, -3%, 0) scale(1.03); }
+    }
+
+    .particles{position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.45;}
+    .p{
+      position:absolute; width:10px; height:10px; border-radius:50%;
+      background: rgba(255,255,255,.7);
+      opacity:0;
+      animation: drift linear infinite;
+      filter: blur(.2px);
+    }
+    @keyframes drift{
+      0%{transform:translateY(60px) scale(.75);opacity:0;}
+      10%{opacity:.6;}
+      100%{transform:translateY(-120vh) scale(1.2);opacity:0;}
+    }
+
+    header{
+      position:sticky; top:0; z-index:50;
+      background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.10));
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .top{
+      max-width:var(--max);
+      margin:0 auto;
+      padding: 14px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{display:flex; align-items:center; gap:12px;}
+    .logo{
+      width:44px;height:44px;border-radius:16px;
+      background: linear-gradient(135deg, rgba(255,77,136,.95), rgba(124,77,255,.95));
+      box-shadow: 0 16px 44px rgba(255,77,136,.18);
+      display:grid; place-items:center;
+      font-weight:900;
+      letter-spacing:.5px;
+    }
+    .brand h1{margin:0;font-size:14px;line-height:1.15;letter-spacing:.2px;}
+    .brand p{margin:3px 0 0;font-size:12px;color:var(--muted);}
+    .pill{
+      display:flex; align-items:center; gap:10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      font-size:12px;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .dot{
+      width:9px;height:9px;border-radius:99px;
+      background: var(--gold);
+      box-shadow: 0 0 0 6px rgba(255,204,102,.14);
+    }
+
+    main{
+      position:relative; z-index:1;
+      max-width: var(--max);
+      margin: 18px auto 120px;
+      padding: 0 16px;
+    }
+
+    .card{
+      border-radius: var(--r);
+      background: linear-gradient(180deg, var(--glass), rgba(255,255,255,.13));
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .hero{
+      padding: 18px 18px 14px;
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .hero h2{
+      margin:0;
+      font-size: 18px;
+      letter-spacing:.2px;
+    }
+    .hero .sub{
+      margin:8px 0 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+    .chip{
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.10);
+      font-size: 12px;
+      color: rgba(255,255,255,.86);
+      white-space:nowrap;
+    }
+
+    .scene{
+      position:relative;
+      min-height: 560px;
+      background:
+        radial-gradient(860px 380px at 20% 14%, rgba(255,77,136,.16), transparent 60%),
+        radial-gradient(840px 360px at 92% 10%, rgba(124,77,255,.16), transparent 60%),
+        radial-gradient(640px 420px at 50% 100%, rgba(217,199,255,.12), transparent 60%),
+        rgba(0,0,0,.14);
+    }
+
+    .hud{
+      position:absolute; left:16px; right:16px; top:14px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      z-index:30;
+    }
+    .meter{
+      display:flex; align-items:center; gap:10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      max-width: 560px;
+      flex:1;
+    }
+    .meter span{
+      font-size: 12px;
+      color: var(--muted);
+      white-space:nowrap;
+    }
+    .bar{
+      flex:1;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+    }
+    .bar i{
+      display:block;
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(255,77,136,.95), rgba(124,77,255,.95), rgba(255,204,102,.95));
+      transition: width .16s ease;
+    }
+
+    .hudBtns{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;}
+    .tinyBtn{
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.14);
+      color:#fff;
+      font-weight: 800;
+      font-size: 12px;
+      cursor:pointer;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow:none;
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .tinyBtn:hover{transform: translateY(-1px); filter: brightness(1.03);}
+    .tinyBtn:active{transform: translateY(1px) scale(.99);}
+
+    .stage{
+      position:absolute; inset:0;
+      display:grid;
+      place-items:center;
+      padding: 64px 10px 190px;
+    }
+    svg#anime{
+      width:min(940px, 96%);
+      height:auto;
+      max-height: 440px;
+      filter: drop-shadow(0 22px 44px rgba(0,0,0,.45));
+      overflow: visible;
+    }
+
+    .tapLayer{position:absolute; inset:0; z-index:22; pointer-events:auto;}
+    .tapHeart{
+      position:absolute;
+      width:26px; height:26px;
+      transform: rotate(45deg);
+      border-radius: 6px;
+      background: rgba(255,77,136,.9);
+      cursor:pointer;
+      opacity:.75;
+      filter: drop-shadow(0 14px 24px rgba(0,0,0,.20));
+      animation: bob 2.4s ease-in-out infinite;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tapHeart::before,.tapHeart::after{
+      content:"";
+      position:absolute;
+      width:26px; height:26px;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .tapHeart::before{left:-13px; top:0;}
+    .tapHeart::after{top:-13px; left:0;}
+    .tapHeart.violet{background: rgba(124,77,255,.9);}
+    .tapHeart.lily{background: rgba(217,199,255,.9);}
+    @keyframes bob{
+      0%,100%{transform: translateY(0) rotate(45deg) scale(1);}
+      50%{transform: translateY(-10px) rotate(45deg) scale(1.06);}
+    }
+
+    .rose{
+      position:absolute;
+      right:16px;
+      bottom: 190px;
+      width:96px; height:96px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.12);
+      display:none;
+      place-items:center;
+      cursor: grab;
+      z-index:35;
+      user-select:none;
+      transform: rotate(-6deg);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .rose:active{cursor: grabbing;}
+    .rose small{
+      position:absolute; bottom:6px;
+      font-size:10px; color: var(--muted);
+    }
+
+    .dialogue{
+      position:absolute; left:16px; right:16px; bottom: 16px;
+      z-index:40;
+      border-radius: 22px;
+      padding: 14px 14px;
+      background: rgba(0,0,0,.32);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      display:grid; gap:8px;
+    }
+    .dialogueTop{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .name{
+      display:flex; align-items:center; gap:10px;
+      font-weight:900;
+      letter-spacing:.2px;
+      font-size: 13px;
+    }
+    .badge{
+      font-size:11px;
+      padding:6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.86);
+      user-select:none;
+    }
+    .line{
+      margin:0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(255,255,255,.95);
+      min-height: 52px;
+    }
+    .tip{
+      font-size: 12px;
+      color: var(--muted);
+      display:flex;
+      justify-content:flex-end;
+      user-select:none;
+    }
+
+    .dock{
+      margin-top: 14px;
+      border-radius: 22px;
+      padding: 12px;
+      background: rgba(0,0,0,.24);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(14px);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+    .dockLeft{display:flex; flex-direction:column; gap:4px; min-width:240px;}
+    .dockLeft b{font-size:12px;letter-spacing:.2px;}
+    .dockLeft span{font-size:12px;color:var(--muted);}
+
+    .dockBtns{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;}
+    .btn{
+      border:0;
+      cursor:pointer;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-weight: 950;
+      letter-spacing:.2px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.30);
+      transition: transform .12s ease, filter .12s ease;
+      user-select:none;
+      font-size: 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:hover{transform: translateY(-1px); filter: brightness(1.03);}
+    .btn:active{transform: translateY(1px) scale(.99);}
+
+    .yes{background: linear-gradient(135deg, rgba(53,242,179,.95), rgba(185,255,229,.95)); color:#041f14;}
+    .no{background: linear-gradient(135deg, rgba(255,176,183,.95), rgba(255,93,93,.95)); color:#21040a;}
+    .soft{background: linear-gradient(135deg, rgba(255,209,225,.95), rgba(255,235,194,.95)); color:#1a121a;}
+    .main{background: linear-gradient(135deg, rgba(255,77,136,.95), rgba(124,77,255,.95)); color:#fff; border:1px solid rgba(255,255,255,.14);}
+    .ghost{background: rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.14); color:#fff; box-shadow:none;}
+
+    .overlay{
+      position:fixed; inset:0;
+      z-index:200;
+      display:none;
+      place-items:center;
+      background: rgba(0,0,0,.52);
+      backdrop-filter: blur(10px);
+      padding: 18px;
+    }
+    .overlay.show{display:grid;}
+    .modal{
+      width: min(820px, 96vw);
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.16));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modalTop{
+      padding: 14px 16px;
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.14);
+    }
+    .modalTop h3{margin:0;font-size:14px;letter-spacing:.2px;}
+    .close{
+      padding:8px 10px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.14);
+      color:#fff;
+      cursor:pointer;
+      font-weight:900;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .modalBody{
+      padding: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 720px){ .grid2{grid-template-columns:1fr;} }
+    .panel{
+      border-radius: 20px;
+      padding: 14px;
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .panel b{color:#fff;}
+    .miniRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+    .miniBtn{
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.14);
+      color:#fff;
+      cursor:pointer;
+      font-weight:950;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .holdArea{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      margin-top:12px;
+      padding: 12px;
+      border-radius: 20px;
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    input{
+      flex:1;
+      min-width: 240px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.25);
+      color:#fff;
+      outline:none;
+      font-weight:900;
+    }
+    input::placeholder{color: rgba(240,227,255,.52); font-weight:800;}
+    .holdBar{
+      flex:1; min-width: 220px;
+      height: 12px; border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+    }
+    .holdBar i{
+      display:block; height:100%; width:0%;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(255,77,136,.95), rgba(124,77,255,.95), rgba(255,204,102,.95));
+      transition: width .08s linear;
+    }
+
+    .confetti{position:absolute; inset:0; pointer-events:none; z-index:120; overflow:hidden;}
+    .confetti span{
+      position:absolute;
+      width:10px; height:14px;
+      border-radius:3px;
+      animation: fall linear forwards;
+      opacity:.95;
+    }
+    @keyframes fall{
+      from{transform:translateY(-30px) rotate(0deg);opacity:1;}
+      to{transform:translateY(110vh) rotate(560deg);opacity:.15;}
+    }
+
+    .toast{
+      position:fixed; left:50%; bottom:18px; z-index:999;
+      transform: translateX(-50%) translateY(140%);
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.40);
+      border: 1px solid rgba(255,255,255,.14);
+      color:#fff;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      transition: transform .25s ease;
+      max-width: 92vw;
+      text-align:center;
+      font-size: 13px;
+    }
+    .toast.show{ transform: translateX(-50%) translateY(0); }
+
+    .spark{
+      position:fixed;
+      width:8px; height:8px; border-radius:50%;
+      background: rgba(255,255,255,.9);
+      pointer-events:none;
+      z-index:9999;
+      animation: spark .55s ease-out forwards;
+    }
+    @keyframes spark{
+      from{ transform: translate(0,0) scale(1); opacity:1; }
+      to{ transform: translate(var(--dx), var(--dy)) scale(.25); opacity:0; }
+    }
+
+    /* Character animation states */
+    .slapped #girlArm{ animation: slap .55s ease-in-out 1; transform-origin: 640px 220px; }
+    .slapped #boyHead{ animation: headShake .45s ease-in-out 1; transform-origin: 300px 120px; }
+    .slapped #stars{ opacity:1; animation: stars .75s ease-out 1; }
+    .ouch #ouchText{ opacity:1; animation: pop .7s ease-out 1; }
+
+    .angry #girlSmile{opacity:0;}
+    .angry #girlAngry{opacity:1;}
+    .happy #girlSmile{opacity:1;}
+    .happy #girlAngry{opacity:0;}
+    .shy #girlBlush{opacity:.95;}
+
+    .rose-given #boyRose{ opacity:1; animation: floaty .9s ease-in-out infinite alternate; transform-origin: 360px 250px; }
+    .rose-given #girlHearts{ opacity:1; animation: floaty 1.1s ease-in-out infinite alternate; }
+    .rose-ready #dropZone{ stroke: rgba(255,204,102,.95); filter: drop-shadow(0 0 12px rgba(255,204,102,.35)); }
+    .rose-given #dropZone{ stroke: rgba(53,242,179,.95); }
+    .promised #promiseGlow{ opacity:1; animation: glow 1.4s ease-in-out infinite; }
+
+    @keyframes slap{
+      0%{ transform: rotate(0deg) translateX(0); }
+      35%{ transform: rotate(-16deg) translateX(-8px); }
+      60%{ transform: rotate(26deg) translateX(18px); }
+      100%{ transform: rotate(0deg) translateX(0); }
+    }
+    @keyframes headShake{
+      0%{ transform: translateX(0) rotate(0); }
+      25%{ transform: translateX(12px) rotate(7deg); }
+      55%{ transform: translateX(-10px) rotate(-6deg); }
+      100%{ transform: translateX(0) rotate(0); }
+    }
+    @keyframes stars{
+      0%{ transform: scale(.2); opacity:0; }
+      35%{ transform: scale(1); opacity:1; }
+      100%{ transform: scale(.9); opacity:0; }
+    }
+    @keyframes pop{
+      0%{ transform: translateY(12px) scale(.35); opacity:0; }
+      40%{ transform: translateY(0) scale(1); opacity:1; }
+      100%{ transform: translateY(-10px) scale(.96); opacity:0; }
+    }
+    @keyframes floaty{ from{transform:translateY(0);} to{transform:translateY(-6px);} }
+    @keyframes glow{
+      0%,100%{ transform: scale(.95); opacity:.35; }
+      50%{ transform: scale(1.05); opacity:.75; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="aurora"></div>
+  <div class="particles" id="particles"></div>
+
+  <header>
+    <div class="top">
+      <div class="brand">
+        <div class="logo">✿</div>
+        <div>
+          <h1 id="titleTop">Rose Day (missed) + Promise Day (today)</h1>
+          <p id="subTop">A tiny mini-game — tap hearts, deliver rose, seal promise</p>
+        </div>
+      </div>
+      <div class="pill"><span class="dot"></span><span id="pillText">Scene: Rose Day</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="hero">
+        <div>
+          <h2 id="headline">Okay… I forgot Rose Day 😭</h2>
+          <div class="sub" id="subline">No excuses. Bas ek simple request: can I fix it properly today?</div>
+        </div>
+        <div class="chip" id="chip">1 / 2</div>
+      </div>
+
+      <div class="scene" id="scene">
+        <div class="confetti" id="confetti"></div>
+
+        <div class="hud">
+          <div class="meter">
+            <span id="meterLabel">Forgiveness: 0%</span>
+            <div class="bar"><i id="meterFill"></i></div>
+          </div>
+
+          <div class="hudBtns">
+            <button class="tinyBtn" id="openQuiz">Quiz ✿</button>
+            <button class="tinyBtn" id="openLetter">Letter 💌</button>
+            <button class="tinyBtn" id="openPromise" style="display:none;">Promise 🤞</button>
+          </div>
+        </div>
+
+        <div class="tapLayer" id="tapLayer"></div>
+
+        <div class="stage">
+          <svg id="anime" viewBox="0 0 900 400" role="img" aria-label="Cute anime characters">
+            <g id="promiseGlow" opacity="0">
+              <ellipse cx="450" cy="325" rx="310" ry="82" fill="rgba(255,77,136,.16)"/>
+              <ellipse cx="450" cy="330" rx="245" ry="66" fill="rgba(124,77,255,.14)"/>
+            </g>
+
+            <g id="stars" opacity="0">
+              <path d="M470 55l10 18 20 2-14 13 4 20-18-9-18 9 4-20-14-13 20-2z" fill="rgba(255,204,102,.95)"/>
+              <path d="M505 90l7 13 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2z" fill="rgba(217,199,255,.9)"/>
+            </g>
+
+            <text id="ouchText" x="325" y="85" opacity="0" fill="rgba(255,255,255,.95)"
+                  font-size="30" font-weight="950" style="letter-spacing:.5px;">OUCH!!</text>
+
+            <!-- BOY -->
+            <g id="boyBody">
+              <ellipse cx="290" cy="335" rx="150" ry="26" fill="rgba(0,0,0,.18)"/>
+              <rect x="205" y="185" width="170" height="165" rx="52"
+                    fill="rgba(255,255,255,.11)" stroke="rgba(255,255,255,.16)"/>
+              <text x="235" y="235" fill="rgba(255,255,255,.55)" font-size="13" font-weight="950">me</text>
+              <rect x="280" y="150" width="30" height="42" rx="12" fill="#f3c7aa"/>
+
+              <g id="boyHead">
+                <circle cx="295" cy="118" r="66" fill="#f3c7aa"/>
+                <path d="M235 130c0-56 40-92 90-92 54 0 95 34 95 94-12-18-32-30-58-30-14 0-26 4-38 12-24 14-44 16-89 16z"
+                      fill="#171824"/>
+                <path d="M255 66c16-26 44-38 72-38 30 0 56 14 70 42-12-10-28-14-44-14-22 0-40 6-54 14-14 8-30 10-44 -4z"
+                      fill="#1e2030" opacity=".92"/>
+
+                <g id="boyEyes">
+                  <ellipse cx="272" cy="122" rx="16" ry="20" fill="#0b1020"/>
+                  <ellipse cx="318" cy="122" rx="16" ry="20" fill="#0b1020"/>
+                  <circle cx="266" cy="114" r="5" fill="rgba(255,255,255,.95)"/>
+                  <circle cx="312" cy="114" r="5" fill="rgba(255,255,255,.95)"/>
+                  <circle cx="278" cy="130" r="2.8" fill="rgba(255,255,255,.75)"/>
+                  <circle cx="324" cy="130" r="2.8" fill="rgba(255,255,255,.75)"/>
+                </g>
+
+                <ellipse cx="250" cy="148" rx="12" ry="8" fill="rgba(255,77,136,.26)"/>
+                <ellipse cx="340" cy="148" rx="12" ry="8" fill="rgba(255,77,136,.26)"/>
+                <path d="M276 158c12 12 32 12 44 0" fill="none" stroke="#0b1020" stroke-width="5.5" stroke-linecap="round"/>
+              </g>
+
+              <path d="M360 260c38 12 62 4 84-12" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="16" stroke-linecap="round"/>
+              <path d="M372 262c26 7 46 0 64-10" fill="none" stroke="rgba(255,209,225,.75)" stroke-width="10" stroke-linecap="round"/>
+
+              <g id="boyRose" opacity="0">
+                <circle cx="455" cy="244" r="15" fill="rgba(255,77,136,.95)"/>
+                <rect x="453" y="259" width="4" height="30" rx="2" fill="rgba(53,242,179,.95)"/>
+                <path d="M453 275c-11 3-18 2-24-2 7 10 15 14 26 13" fill="rgba(53,242,179,.85)"/>
+              </g>
+            </g>
+
+            <!-- GIRL -->
+            <g id="girlBody">
+              <ellipse cx="640" cy="335" rx="150" ry="26" fill="rgba(0,0,0,.18)"/>
+              <rect x="555" y="185" width="170" height="165" rx="52"
+                    fill="rgba(255,255,255,.11)" stroke="rgba(255,255,255,.16)"/>
+              <text x="585" y="235" fill="rgba(255,255,255,.55)" font-size="13" font-weight="950">her</text>
+              <rect x="625" y="150" width="30" height="42" rx="12" fill="#f0c2a6"/>
+
+              <g id="girlHead">
+                <circle cx="640" cy="118" r="66" fill="#f0c2a6"/>
+                <path d="M580 140c0-60 44-98 100-98 58 0 102 36 102 102-14-20-34-34-66-34-16 0-30 4-44 13-24 16-50 22-92 17z"
+                      fill="#24162d"/>
+                <path d="M600 70c18-22 44-32 74-32 34 0 62 14 78 40-12-8-30-12-48-12-30 0-50 8-66 18-14 9-30 10-38 -14z"
+                      fill="#2f1e3a" opacity=".92"/>
+
+                <g id="girlEyes">
+                  <ellipse cx="617" cy="122" rx="16" ry="20" fill="#0b1020"/>
+                  <ellipse cx="663" cy="122" rx="16" ry="20" fill="#0b1020"/>
+                  <circle cx="611" cy="114" r="5" fill="rgba(255,255,255,.95)"/>
+                  <circle cx="657" cy="114" r="5" fill="rgba(255,255,255,.95)"/>
+                  <circle cx="623" cy="130" r="2.8" fill="rgba(255,255,255,.75)"/>
+                  <circle cx="669" cy="130" r="2.8" fill="rgba(255,255,255,.75)"/>
+                </g>
+
+                <g id="girlBlush" opacity=".55">
+                  <ellipse cx="595" cy="148" rx="12" ry="8" fill="rgba(255,77,136,.34)"/>
+                  <ellipse cx="685" cy="148" rx="12" ry="8" fill="rgba(255,77,136,.34)"/>
+                </g>
+
+                <path id="girlSmile" d="M621 158c12 12 32 12 44 0" fill="none" stroke="#0b1020" stroke-width="5.5" stroke-linecap="round" opacity="1"/>
+                <path id="girlAngry" d="M621 164c14-12 30-12 44 0" fill="none" stroke="#0b1020" stroke-width="5.5" stroke-linecap="round" opacity="0"/>
+              </g>
+
+              <g id="girlArm">
+                <path d="M635 230c-50 28-76 50-98 78" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="16" stroke-linecap="round"/>
+                <path d="M628 236c-36 20-60 42-80 66" fill="none" stroke="rgba(255,209,225,.75)" stroke-width="10" stroke-linecap="round"/>
+                <circle cx="538" cy="308" r="10" fill="#f0c2a6"/>
+              </g>
+
+              <g id="girlHearts" opacity="0">
+                <path d="M755 155c0-10 14-14 20-4 6-10 20-6 20 4 0 16-20 22-20 22s-20-6-20-22z" fill="rgba(255,77,136,.80)"/>
+                <path d="M785 130c0-8 11-11 16-3 5-8 16-5 16 3 0 13-16 18-16 18s-16-5-16-18z" fill="rgba(217,199,255,.85)"/>
+              </g>
+
+              <rect id="dropZone" x="770" y="240" width="46" height="46" rx="14"
+                    fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.26)" stroke-dasharray="6 6"/>
+              <text x="772" y="232" fill="rgba(255,255,255,.6)" font-size="10" font-weight="950">drop</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="rose" id="rose">
+          <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 9c7 0 13 6 13 13 0 3-1 6-3 8 6-1 12 2 14 8 2 7-2 14-9 16-7 2-14-2-16-9-1 6-7 10-13 10-8 0-14-6-14-14 0-7 5-12 10-13-4-3-6-9-5-15 2-7 10-10 17-8 3 1 6 3 8 6 1-1 3-2 4-2z"
+                  fill="rgba(255,77,136,.95)"/>
+            <path d="M30 46c-2 5-2 9-1 14h6c-1-6 0-10 2-16" fill="rgba(53,242,179,.95)"/>
+            <path d="M32 46c-3 2-7 3-11 2 2 3 6 5 10 6" fill="rgba(53,242,179,.85)"/>
+            <path d="M34 46c3 2 7 3 11 2-2 3-6 5-10 6" fill="rgba(53,242,179,.85)"/>
+          </svg>
+          <small>drag me</small>
+        </div>
+
+        <div class="dialogue" id="dialogue">
+          <div class="dialogueTop">
+            <div class="name">
+              <span id="speaker">Me</span>
+              <span class="badge" id="badge">tap hearts ▸</span>
+            </div>
+            <span class="badge" id="sceneBadge">Rose Day</span>
+          </div>
+          <p class="line" id="dialogueLine"></p>
+          <div class="tip">Tap this box to continue ▸</div>
+        </div>
+      </div>
+
+      <div class="dock">
+        <div class="dockLeft">
+          <b id="dockTitle">Rose Day — Make up mode 🌹</b>
+          <span id="dockSub">Tap hearts to fill forgiveness. Then choose Yes/No.</span>
+        </div>
+        <div class="dockBtns">
+          <button class="btn soft" id="patBtn">Headpat 🤭</button>
+          <button class="btn soft" id="tickleBtn">Tickle 😭</button>
+          <button class="btn no" id="noBtn">No 😤</button>
+          <button class="btn yes" id="yesBtn">Yes 🙄❤</button>
+          <button class="btn ghost" id="resetBtn" style="display:none;">Reset</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- QUIZ -->
+  <div class="overlay" id="quizOverlay">
+    <div class="modal">
+      <div class="modalTop">
+        <h3>Mini Quiz ✿</h3>
+        <button class="close" data-close="quizOverlay">Close</button>
+      </div>
+      <div class="modalBody">
+        Choose her favorite flower (extra forgiveness). No pressure… okay pressure 😭
+        <div class="grid2">
+          <div class="panel">
+            <b>Option A</b><br/>Rose 🌹
+            <div class="miniRow">
+              <button class="miniBtn" id="quizRose">Pick Rose</button>
+            </div>
+          </div>
+          <div class="panel">
+            <b>Option B</b><br/>Lily 🌷 <span style="opacity:.8;">(her fav)</span>
+            <div class="miniRow">
+              <button class="miniBtn" id="quizLily">Pick Lily</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel" id="quizResult" style="margin-top:12px; display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LETTER -->
+  <div class="overlay" id="letterOverlay">
+    <div class="modal">
+      <div class="modalTop">
+        <h3>Letter 💌</h3>
+        <button class="close" data-close="letterOverlay">Close</button>
+      </div>
+      <div class="modalBody">
+        <div class="panel">
+          <b>For Sakina — from Ayaan</b><br/><br/>
+          I know I mess up small things sometimes — like forgetting a “day” — but I never forget <em>you</em>.
+          Tum meri life ka woh part ho jo sabse zyada real lagta hai.
+          When I’m with you, everything feels calmer… like the world finally stops being loud.
+          <br/><br/>
+          I love you in a way that’s not just cute messages and momentary feelings —
+          it’s the kind that stays, the kind that chooses you even on normal boring days.
+          I want to be the person who protects your peace, not adds stress to your head.
+          <br/><br/>
+          Rose late ho sakta hai… but my heart is always on time for you. Always.
+        </div>
+
+        <div class="panel" style="margin-top:12px;">
+          <b>Secret unlock:</b> tap <b>3 violet hearts</b> in the scene to unlock a hidden message 😭💜
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMISE -->
+  <div class="overlay" id="promiseOverlay">
+    <div class="modal">
+      <div class="modalTop">
+        <h3>Promise Day 🤞</h3>
+        <button class="close" data-close="promiseOverlay">Close</button>
+      </div>
+      <div class="modalBody">
+        <div class="panel">
+          <b>Step 1:</b> Write the promise in your own words.
+          <div class="holdArea">
+            <input id="promiseInput" maxlength="95" placeholder="Type your promise (ex: I’ll never stop choosing you)"/>
+            <button class="btn main" id="usePromiseBtn">Use this 💜</button>
+          </div>
+          <div id="promisePicked" style="display:none; margin-top:10px; color:rgba(255,255,255,.86); font-weight:700;"></div>
+        </div>
+
+        <div class="panel" style="margin-top:12px;">
+          <b>Step 2:</b> Hold to seal it (don’t let go 😭)
+          <div class="holdArea">
+            <span id="holdLabel" style="color:var(--muted); font-size:12px;">Hold-to-seal:</span>
+            <div class="holdBar"><i id="holdFill"></i></div>
+            <button class="btn main" id="holdBtn">Hold 🤞</button>
+          </div>
+          <div id="promiseStatus" style="margin-top:10px; color:var(--muted); font-size:12px;">Not sealed yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const $ = (q)=>document.querySelector(q);
+
+    // ✅ Names already set
+    const HER_NAME = "Sakina";
+    const YOUR_NAME = "Ayaan";
+
+    // Particles
+    const particles = $("#particles");
+    (function seedParticles(){
+      particles.innerHTML="";
+      for(let i=0;i<18;i++){
+        const p=document.createElement("div");
+        p.className="p";
+        p.style.left=(Math.random()*100)+"vw";
+        p.style.bottom=(-30 - Math.random()*80)+"px";
+        p.style.animationDuration=(Math.random()*6 + 7)+"s";
+        p.style.animationDelay=(Math.random()*4)+"s";
+        p.style.transform=`scale(${Math.random()*1.6 + .55})`;
+        particles.appendChild(p);
+      }
+    })();
+
+    // UI refs
+    const sceneEl = $("#scene");
+    const pillText = $("#pillText");
+    const chip = $("#chip");
+    const headline = $("#headline");
+    const subline = $("#subline");
+    const speakerEl = $("#speaker");
+    const badge = $("#badge");
+    const sceneBadge = $("#sceneBadge");
+
+    const dockTitle = $("#dockTitle");
+    const dockSub = $("#dockSub");
+    const yesBtn = $("#yesBtn");
+    const noBtn = $("#noBtn");
+    const patBtn = $("#patBtn");
+    const tickleBtn = $("#tickleBtn");
+    const resetBtn = $("#resetBtn");
+
+    const meterFill = $("#meterFill");
+    const meterLabel = $("#meterLabel");
+
+    const tapLayer = $("#tapLayer");
+    const rose = $("#rose");
+    const dropZone = document.getElementById("dropZone");
+
+    const dialogue = $("#dialogue");
+    const dialogueLine = $("#dialogueLine");
+
+    // Modals
+    const openQuiz = $("#openQuiz");
+    const openLetter = $("#openLetter");
+    const openPromise = $("#openPromise");
+
+    // Quiz
+    const quizRose = $("#quizRose");
+    const quizLily = $("#quizLily");
+    const quizResult = $("#quizResult");
+
+    // Promise
+    const promiseInput = $("#promiseInput");
+    const usePromiseBtn = $("#usePromiseBtn");
+    const promisePicked = $("#promisePicked");
+    const holdBtn = $("#holdBtn");
+    const holdFill = $("#holdFill");
+    const holdLabel = $("#holdLabel");
+    const promiseStatus = $("#promiseStatus");
+
+    // Toast + spark + confetti
+    const toast = $("#toast");
+    const confetti = $("#confetti");
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(()=>toast.classList.remove("show"), 1700);
+    }
+    function spark(x,y){
+      for(let i=0;i<7;i++){
+        const s=document.createElement("div");
+        s.className="spark";
+        s.style.left=x+"px";
+        s.style.top=y+"px";
+        s.style.setProperty("--dx",(Math.random()*90-45)+"px");
+        s.style.setProperty("--dy",(Math.random()*90-45)+"px");
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(), 650);
+      }
+    }
+    function conf(amount=90){
+      confetti.innerHTML="";
+      const colors=[
+        "rgba(255,77,136,.95)",
+        "rgba(124,77,255,.95)",
+        "rgba(217,199,255,.95)",
+        "rgba(255,204,102,.95)",
+        "rgba(53,242,179,.95)"
+      ];
+      for(let i=0;i<amount;i++){
+        const c=document.createElement("span");
+        c.style.left=(Math.random()*100)+"vw";
+        c.style.animationDuration=(Math.random()*1.2+1.2)+"s";
+        c.style.animationDelay=(Math.random()*0.25)+"s";
+        c.style.background=colors[Math.floor(Math.random()*colors.length)];
+        c.style.width=(Math.random()*8+6)+"px";
+        c.style.height=(Math.random()*12+10)+"px";
+        confetti.appendChild(c);
+        setTimeout(()=>c.remove(), 2600);
+      }
+    }
+
+    // Tiny blip sound
+    let audioCtx=null;
+    function blip(){
+      try{
+        audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type="sine";
+        o.frequency.value = 520 + Math.random()*220;
+        g.gain.value = 0.03;
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + 0.05);
+      }catch(_){}
+    }
+
+    // VN Story
+    const story = {
+      rose: [
+        {s: YOUR_NAME, b:"tap hearts ▸", t:`Okay ${HER_NAME}… I forgot Rose Day 😭`},
+        {s: YOUR_NAME, b:"no excuses ▸", t:"But I’m not letting that ruin our vibe. I’m fixing it properly today."},
+        {s: YOUR_NAME, b:"mini-game ▸", t:"Tap the floating hearts to fill forgiveness… then decide 😭"}
+      ],
+      afterNo: [
+        {s: HER_NAME, b:"angry mode ▸", t:"No 😤 (you’re getting slapped first)"}
+      ],
+      afterYes: [
+        {s: YOUR_NAME, b:"delivery ▸", t:"Thank you 😭❤ Okay now… deliver the rose."},
+        {s: YOUR_NAME, b:"drag it ▸", t:"Drag the rose into the ‘drop’ box near you. Slowly. Like a cute game."}
+      ],
+      afterDeliver: [
+        {s: YOUR_NAME, b:"official ▸", t:"Okay… now it’s official 🌹"},
+        {s: YOUR_NAME, b:"next ▸", t:"Promise Day next. No more mistakes. Pakka."}
+      ],
+      promise: [
+        {s: YOUR_NAME, b:"promise ▸", t:"Promise Day. No overthinking."},
+        {s: YOUR_NAME, b:"seal it ▸", t:"Open the Promise modal, write it in your words… then hold to seal it 🤞"}
+      ],
+      secret: [
+        {s: YOUR_NAME, b:"secret ▸", t:"Secret unlocked 😭💜"},
+        {s: YOUR_NAME, b:"real talk ▸", t:"You’re my safest place. I don’t want anyone else — I want us."}
+      ]
+    };
+
+    let scene = 1;
+    let mode = "rose";
+    let idx = 0;
+
+    let forgive = 0;
+    let forgiven = false;
+    let secretTaps = 0;
+    let secretUnlocked = false;
+
+    // Typewriter
+    let typing=false, typeTimer=null;
+    function typeText(text){
+      typing=true;
+      clearInterval(typeTimer);
+      dialogueLine.textContent="";
+      let i=0;
+      typeTimer = setInterval(()=>{
+        dialogueLine.textContent += text[i] || "";
+        i++;
+        if(i >= text.length){
+          clearInterval(typeTimer);
+          typing=false;
+        }
+      }, 14);
+    }
+    function playLine(){
+      const lines = story[mode] || [];
+      const line = lines[idx] || lines[lines.length-1];
+      if(!line) return;
+      speakerEl.textContent = line.s;
+      badge.textContent = line.b;
+      typeText(line.t);
+    }
+    function nextLine(){
+      const lines = story[mode] || [];
+      if(typing){
+        clearInterval(typeTimer);
+        const line = lines[idx] || lines[lines.length-1];
+        dialogueLine.textContent = line?.t || "";
+        typing=false;
+        return;
+      }
+      if(idx < lines.length-1){
+        idx++;
+        playLine();
+      }else{
+        showToast("Okay… now do the task 😭");
+      }
+    }
+    dialogue.addEventListener("click", nextLine);
+
+    function setForgive(v){
+      forgive = Math.max(0, Math.min(100, v));
+      meterFill.style.width = forgive + "%";
+      meterLabel.textContent = `Forgiveness: ${Math.round(forgive)}%`;
+
+      if(forgive >= 60 && !forgiven) showToast("Okay… press YES now 😭");
+      if(forgive >= 100 && !forgiven){
+        conf(40);
+        showToast("Full forgiveness 😭💘 press YES");
+        sceneEl.classList.add("happy");
+      }
+    }
+
+    function spawnHearts(){
+      tapLayer.innerHTML="";
+      if(scene !== 1) return;
+
+      const hearts = [
+        {cls:"", add:10},
+        {cls:"lily", add:12},
+        {cls:"", add:10},
+        {cls:"lily", add:12},
+        {cls:"violet", add:14, secret:true},
+        {cls:"violet", add:14, secret:true},
+        {cls:"violet", add:14, secret:true},
+      ];
+
+      hearts.forEach((h)=>{
+        const el = document.createElement("div");
+        el.className = "tapHeart " + (h.cls || "");
+        el.style.left = (14 + Math.random()*72) + "%";
+        el.style.top  = (16 + Math.random()*40) + "%";
+        el.style.animationDelay = (Math.random()*1.2) + "s";
+
+        el.addEventListener("click",(e)=>{
+          e.stopPropagation();
+          blip();
+          const r = el.getBoundingClientRect();
+          spark(r.left + r.width/2, r.top + r.height/2);
+
+          setForgive(forgive + h.add);
+
+          if(h.secret && !secretUnlocked){
+            secretTaps++;
+            showToast(`Secret ${secretTaps}/3 💜`);
+            if(secretTaps >= 3){
+              secretUnlocked = true;
+              conf(70);
+              showToast("Secret unlocked 😭💜");
+              mode = "secret"; idx = 0; playLine();
+            }
+          }
+
+          el.style.transition="transform .2s ease, opacity .2s ease";
+          el.style.transform += " scale(.2)";
+          el.style.opacity="0";
+          setTimeout(()=>el.remove(), 220);
+        });
+
+        tapLayer.appendChild(el);
+      });
+    }
+
+    // Rose drag
+    let dragging=false, offX=0, offY=0;
+
+    function enableRose(){
+      rose.style.display="grid";
+      rose.style.left = "";
+      rose.style.top = "";
+      rose.style.right = "16px";
+      rose.style.bottom = "190px";
+      sceneEl.classList.add("rose-ready");
+    }
+
+    function pointInRect(px,py,r){ return px>=r.left && px<=r.right && py>=r.top && py<=r.bottom; }
+
+    function down(ev){
+      if(scene !== 1 || !forgiven) return;
+      dragging=true;
+      const r=rose.getBoundingClientRect();
+      const x=(ev.touches?ev.touches[0].clientX:ev.clientX);
+      const y=(ev.touches?ev.touches[0].clientY:ev.clientY);
+      offX=x-r.left; offY=y-r.top;
+      rose.style.left = r.left + "px";
+      rose.style.top  = r.top  + "px";
+      rose.style.right="auto";
+      rose.style.bottom="auto";
+      blip();
+      spark(x,y);
+    }
+    function move(ev){
+      if(!dragging) return;
+      const x=(ev.touches?ev.touches[0].clientX:ev.clientX);
+      const y=(ev.touches?ev.touches[0].clientY:ev.clientY);
+      rose.style.left=(x-offX)+"px";
+      rose.style.top =(y-offY)+"px";
+    }
+    function up(){
+      if(!dragging) return;
+      dragging=false;
+
+      const slotRect = dropZone.getBoundingClientRect();
+      const roseRect = rose.getBoundingClientRect();
+      const cx = roseRect.left + roseRect.width/2;
+      const cy = roseRect.top  + roseRect.height/2;
+
+      if(pointInRect(cx,cy,slotRect)){
+        rose.style.display="none";
+        sceneEl.classList.add("rose-given","happy");
+        conf(120);
+        showToast("Rose delivered 🌹💘");
+
+        mode = "afterDeliver"; idx = 0; playLine();
+        setTimeout(()=>goPromise(), 1200);
+      }else{
+        showToast("Drop it in the ‘drop’ box 😭");
+      }
+    }
+    rose.addEventListener("mousedown", down);
+    window.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", up);
+    rose.addEventListener("touchstart", down, {passive:true});
+    window.addEventListener("touchmove", move, {passive:true});
+    window.addEventListener("touchend", up, {passive:true});
+
+    // Dock
+    yesBtn.addEventListener("click",(e)=>{
+      spark(e.clientX,e.clientY); blip();
+      if(scene !== 1) return;
+      if(forgive < 40){ showToast("Tap some hearts first na 😭"); return; }
+      forgiven = true;
+      sceneEl.classList.add("happy");
+      conf(25);
+      showToast("Okay 😭❤ deliver the rose now");
+      mode = "afterYes"; idx = 0; playLine();
+      enableRose();
+
+      dockTitle.textContent = "Rose Day — Delivery mode 🌹";
+      dockSub.textContent = "Drag the rose into the drop box near her.";
+
+      yesBtn.style.display="none";
+      noBtn.style.display="none";
+      patBtn.style.display="none";
+      tickleBtn.style.display="none";
+    });
+
+    noBtn.addEventListener("click",(e)=>{
+      spark(e.clientX,e.clientY); blip();
+      sceneEl.classList.remove("slapped","ouch");
+      void sceneEl.offsetWidth;
+      sceneEl.classList.add("slapped","ouch","angry");
+      showToast("OUCH!! 😭 okay okay deserved");
+      mode="afterNo"; idx=0; playLine();
+    });
+
+    patBtn.addEventListener("click",(e)=>{
+      spark(e.clientX,e.clientY); blip();
+      sceneEl.classList.add("shy");
+      showToast("Headpat 🤭 she blushed");
+      setForgive(forgive + 6);
+    });
+
+    tickleBtn.addEventListener("click",(e)=>{
+      spark(e.clientX,e.clientY); blip();
+      sceneEl.classList.add("happy");
+      conf(18);
+      showToast("Tickle 😭 she laughed");
+      setForgive(forgive + 8);
+    });
+
+    // Modals helpers
+    function open(id){ $("#"+id).classList.add("show"); }
+    function close(id){ $("#"+id).classList.remove("show"); }
+    document.querySelectorAll("[data-close]").forEach(btn=>{
+      btn.addEventListener("click", ()=> close(btn.dataset.close));
+    });
+
+    openQuiz.addEventListener("click", ()=>{ blip(); open("quizOverlay"); });
+    openLetter.addEventListener("click", ()=>{ blip(); open("letterOverlay"); });
+    openPromise.addEventListener("click", ()=>{ blip(); open("promiseOverlay"); });
+
+    // Quiz
+    function showQuiz(msg){ quizResult.style.display="block"; quizResult.innerHTML = msg; }
+    quizRose.addEventListener("click",(e)=>{
+      spark(e.clientX,e.clientY); blip();
+      showQuiz(`🌹 Rose is cute… but my favorite is <b>you</b> 😭💘<br/><br/>+10 forgiveness.`);
+      setForgive(forgive + 10);
+      showToast("+10 forgiveness");
+    });
+    quizLily.addEventListener("click",(e)=>{
+      spark(e.clientX,e.clientY); blip();
+      showQuiz(`🌷 Lily (your fav) — YES. I remembered 😭💘<br/><br/>+25 forgiveness + confetti!`);
+      setForgive(forgive + 25);
+      conf(60);
+      showToast("+25 forgiveness");
+    });
+
+    // Promise
+    let chosenPromise = "";
+    let holdRAF=null, holdProg=0;
+    let promised=false;
+
+    function setHold(p){
+      holdProg = Math.max(0, Math.min(100, p));
+      holdFill.style.width = holdProg + "%";
+    }
+
+    usePromiseBtn.addEventListener("click",(e)=>{
+      spark(e.clientX,e.clientY); blip();
+      chosenPromise = (promiseInput.value || "").trim();
+      if(chosenPromise.length < 6){
+        showToast("Type something real na 😭");
+        return;
+      }
+      promisePicked.style.display="block";
+      promisePicked.textContent = `Chosen promise: “${chosenPromise}”`;
+      holdLabel.textContent = `Hold-to-seal: “${chosenPromise}”`;
+      showToast("Now hold to seal 🤞");
+      conf(25);
+    });
+
+    function startHold(){
+      if(promised) return;
+      if(!chosenPromise){ showToast("First click ‘Use this’ 😭"); return; }
+      const start = performance.now();
+      holdRAF = requestAnimationFrame(function tick(now){
+        const p = ((now - start)/2200)*100;
+        setHold(p);
+        if(p >= 100){
+          promised = true;
+          sceneEl.classList.add("promised","happy");
+          conf(140);
+          showToast("Promise locked 🤞💜");
+          promiseStatus.textContent = "Sealed ✅ (no take-backs)";
+          return;
+        }
+        holdRAF = requestAnimationFrame(tick);
+      });
+    }
+
+    function stopHold(){
+      if(promised) return;
+      if(holdRAF) cancelAnimationFrame(holdRAF);
+      holdRAF=null;
+      const decay=setInterval(()=>{
+        if(promised){ clearInterval(decay); return; }
+        setHold(holdProg - 6);
+        if(holdProg<=0){ clearInterval(decay); }
+      }, 30);
+      showToast("Hold longer 😭");
+    }
+
+    holdBtn.addEventListener("mousedown", startHold);
+    holdBtn.addEventListener("touchstart",(e)=>{ e.preventDefault(); startHold(); }, {passive:false});
+    window.addEventListener("mouseup", stopHold);
+    window.addEventListener("touchend", stopHold, {passive:true});
+
+    // Switch to Promise
+    function goPromise(){
+      scene = 2;
+      pillText.textContent = "Scene: Promise Day";
+      chip.textContent = "2 / 2";
+      headline.textContent = "Promise Day — pinky or nothing 🤞";
+      subline.textContent = "No overthinking. I’m sealing a promise — in words AND effort.";
+      sceneBadge.textContent = "Promise Day";
+
+      tapLayer.innerHTML = "";
+      rose.style.display="none";
+      meterLabel.textContent = "Rose Day done ✅";
+      meterFill.style.width = "100%";
+
+      openPromise.style.display = "";
+      dockTitle.textContent = "Promise Day — Seal it 🤞";
+      dockSub.textContent = "Open Promise modal, write it, then hold to seal.";
+      resetBtn.style.display = "";
+
+      yesBtn.style.display="none";
+      noBtn.style.display="none";
+      patBtn.style.display="none";
+      tickleBtn.style.display="none";
+
+      mode="promise"; idx=0; playLine();
+    }
+
+    // Reset
+    resetBtn.addEventListener("click", ()=>{
+      scene = 1;
+      mode="rose"; idx=0;
+      forgive=0; forgiven=false;
+      secretTaps=0; secretUnlocked=false;
+      chosenPromise=""; promised=false;
+      setHold(0);
+      promiseInput.value="";
+      promisePicked.style.display="none";
+      promiseStatus.textContent="Not sealed yet.";
+
+      sceneEl.className = "scene";
+      pillText.textContent="Scene: Rose Day";
+      chip.textContent="1 / 2";
+      headline.textContent="Okay… I forgot Rose Day 😭";
+      subline.textContent="No excuses. Bas ek simple request: can I fix it properly today?";
+      sceneBadge.textContent="Rose Day";
+      meterLabel.textContent="Forgiveness: 0%";
+      meterFill.style.width="0%";
+      openPromise.style.display="none";
+      rose.style.display="none";
+
+      dockTitle.textContent="Rose Day — Make up mode 🌹";
+      dockSub.textContent="Tap hearts to fill forgiveness. Then choose Yes/No.";
+      yesBtn.style.display="";
+      noBtn.style.display="";
+      patBtn.style.display="";
+      tickleBtn.style.display="";
+      resetBtn.style.display="none";
+
+      playLine();
+      spawnHearts();
+      showToast("Reset ✅");
+    });
+
+    // Init
+    function init(){
+      // Update top bar title with names (optional)
+      $("#titleTop").textContent = `Rose Day (missed) + Promise Day (today) — for ${HER_NAME}`;
+      playLine();
+      spawnHearts();
+      setForgive(0);
+      sceneEl.classList.add("happy");
+      setTimeout(()=>sceneEl.classList.remove("happy"), 700);
+    }
+    init();
+  </script>
+</body>
+</html>
+
